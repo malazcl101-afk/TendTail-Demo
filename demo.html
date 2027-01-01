@@ -57,6 +57,10 @@ dialog#mobileMenu[open]{transform-origin:top right;animation:originMenu .4s var(
 .global-search input:focus{max-width:760px}
 .progress i{transition:width .8s var(--ease)}
 [data-backup],[data-export],.file-link{display:none!important}
+
+/* Cozy palette */
+:root{--bg:#f7efe3;--paper:#fffaf1;--ink:#4a3525;--muted:#8a7160;--line:#ecdcc8;--accent:#b56545;--soft:#f3e3d3;--shadow:0 14px 38px rgba(122,72,40,.12)}
+.sidebar{background:#f1e2cf}.hero{background:linear-gradient(135deg,#f6ddc4,#eec9ae)}.hero-paw{color:#e0b18d}.topbar{background:#fffaf1cc}.demo-banner{background:#f3d9bd}
 </style></head><body><div id="app"><div class="loading" role="status">Opening Tend & Tail…</div></div><dialog id="editor" aria-labelledby="dialogTitle"><form id="recordForm"><div class="dialog-head"><div><span class="eyebrow">TEND & TAIL</span><h2 id="dialogTitle">Add a record</h2></div><button class="icon-button" type="button" data-close-editor aria-label="Close form">×</button></div><div id="formFields"></div><div class="dialog-actions"><button class="button primary" type="submit">Save record</button><button class="button secondary" type="button" data-close-editor>Cancel</button></div></form></dialog><dialog id="mobileMenu" aria-labelledby="menuTitle"><div class="dialog-head"><h2 id="menuTitle">Explore Tend & Tail</h2><button class="icon-button" type="button" data-close-menu aria-label="Close menu">×</button></div><nav id="menuList" aria-label="All planner sections"></nav></dialog><input type="file" id="backupInput" accept=".json,application/json" hidden><script>'use strict';
 const DEMO=true,DB='harbornestdigital-tend-tail',KEY=DEMO?'demo':'customer',STORE='state';
 const $=s=>document.querySelector(s),app=$('#app'),editor=$('#editor');
