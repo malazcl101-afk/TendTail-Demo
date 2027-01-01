@@ -41,6 +41,21 @@ input[type=checkbox]:active{transform:scale(1.25,.8)}
 dialog#mobileMenu[open]{transform-origin:top right;animation:originMenu .4s var(--ease) both}
 @keyframes originMenu{from{opacity:0;transform:scale(.85) translateY(-10px)}to{opacity:1;transform:none}}
 .magnetic{will-change:transform}
+
+/* Stronger visible motion v3 */
+#main>*{animation:fadeUp .65s var(--ease) both}
+#main>*:nth-child(2){animation-delay:.08s}#main>*:nth-child(3){animation-delay:.16s}#main>*:nth-child(4){animation-delay:.24s}#main>*:nth-child(5){animation-delay:.32s}
+.hero{animation:scaleIn .7s var(--ease) both}
+.hero-paw{animation:floaty 5s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:rotate(-18deg) translateY(0)}50%{transform:rotate(-14deg) translateY(-14px)}}
+.stat,.pet-tile,.record,.profile-card,.memory-card{animation:fadeUp .55s var(--ease) both}
+.record:nth-child(2){animation-delay:.06s}.record:nth-child(3){animation-delay:.12s}.record:nth-child(4){animation-delay:.18s}.record:nth-child(5){animation-delay:.24s}
+.nav-item:hover{transform:translateX(5px)}
+.nav-item.active{transform:translateX(3px)}
+.pet-tile:hover,.profile-card:hover,.memory-card:hover{transform:translateY(-5px) scale(1.01);box-shadow:0 16px 32px rgba(0,0,0,.14)}
+.global-search input{transition:max-width .5s var(--ease),box-shadow .3s ease}
+.global-search input:focus{max-width:760px}
+.progress i{transition:width .8s var(--ease)}
 </style></head><body><div id="app"><div class="loading" role="status">Opening Tend & Tail…</div></div><dialog id="editor" aria-labelledby="dialogTitle"><form id="recordForm"><div class="dialog-head"><div><span class="eyebrow">TEND & TAIL</span><h2 id="dialogTitle">Add a record</h2></div><button class="icon-button" type="button" data-close-editor aria-label="Close form">×</button></div><div id="formFields"></div><div class="dialog-actions"><button class="button primary" type="submit">Save record</button><button class="button secondary" type="button" data-close-editor>Cancel</button></div></form></dialog><dialog id="mobileMenu" aria-labelledby="menuTitle"><div class="dialog-head"><h2 id="menuTitle">Explore Tend & Tail</h2><button class="icon-button" type="button" data-close-menu aria-label="Close menu">×</button></div><nav id="menuList" aria-label="All planner sections"></nav></dialog><input type="file" id="backupInput" accept=".json,application/json" hidden><script>'use strict';
 const DEMO=true,DB='harbornestdigital-tend-tail',KEY=DEMO?'demo':'customer',STORE='state';
 const $=s=>document.querySelector(s),app=$('#app'),editor=$('#editor');
